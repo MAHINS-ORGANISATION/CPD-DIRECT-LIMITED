@@ -1,0 +1,29 @@
+# EAS only uploads the project directory; this list further excludes local junk from the archive
+# (mirrors .gitignore patterns that protect against IDE/socket leakage).
+
+# Cursor / VS Code (socket files must never ship in build context)
+**/.cursor/**
+**/.cursor/**/*
+**/*.sock
+.vscode/**
+.idea/**
+
+# macOS / local
+**/.DS_Store
+**/.DS_Store/**
+
+# Local caches
+.expo/**
+dist/**
+web-build/**
+*.tsbuildinfo
+npm-debug.*
+yarn-error.*
+
+# Metro
+.metro-health-check*
+
+# Do not re-upload a committed android/ios tree from local prebuild; EAS runs prebuild on server.
+# Uncomment if you commit /android to the repo:
+# android/
+# ios/
