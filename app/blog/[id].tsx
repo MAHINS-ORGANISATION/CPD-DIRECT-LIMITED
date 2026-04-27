@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { BundledImage } from '@/components/bundled-image';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -27,7 +27,7 @@ export default function BlogDetailsScreen() {
         <Animated.View
           entering={FadeInDown.springify()}
           style={[styles.heroCard, { borderColor: colors.border }, cardShadow(isDarkMode)]}>
-          <Image source={item.image} style={styles.heroImage} contentFit="cover" />
+          <BundledImage source={item.image} style={styles.heroImage} contentFit="cover" />
           <View style={styles.overlay}>
             <Text style={styles.tag}>FEATURED INSIGHT</Text>
             <Text style={styles.heroTitle}>{item.title}</Text>

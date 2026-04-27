@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { BundledImage } from '@/components/bundled-image';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -30,7 +30,7 @@ export function AppDrawer({ colors }: Props) {
   return (
     <Pressable style={[styles.overlay, { paddingTop: insets.top + 8 }]} onPress={() => setDrawerOpen(false)}>
       <View style={[styles.panel, { backgroundColor: colors.card, borderColor: colors.border }, cardShadow(isDarkMode)]}>
-        <Image source={AppImages.drawerHeader} style={styles.headerImage} contentFit="cover" />
+        <BundledImage source={AppImages.drawerHeader} style={styles.headerImage} contentFit="cover" />
         <View style={styles.headerContent}>
           <Text style={[styles.title, { color: colors.text }]}>CPD Direct</Text>
           <Text style={[styles.subtitle, { color: colors.muted }]}>CPD DIRECT LIMITED</Text>

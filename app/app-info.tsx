@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { BundledImage } from '@/components/bundled-image';
 import Constants from 'expo-constants';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -36,7 +36,7 @@ export default function AppInfoScreen() {
           cardShadow(isDarkMode),
         ]}>
         <View style={styles.brandRow}>
-          <Image source={AppImages.logo} style={styles.logo} contentFit="contain" />
+          <BundledImage source={AppImages.logo} style={styles.logo} contentFit="contain" />
           <View style={styles.brandText}>
             <Text style={[styles.title, { color: colors.text, fontFamily: Fonts.rounded }]}>CPD Direct</Text>
             <Text style={[styles.subtitle, { color: colors.muted }]}>CPD DIRECT LIMITED</Text>

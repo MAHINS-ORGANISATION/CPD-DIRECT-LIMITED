@@ -1,50 +1,53 @@
-# Welcome to your Expo app 👋
+# CPD Direct
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+CPD Direct is a professional mobile app (Expo / React Native) for exploring corporate activities, reading articles, managing a structured service order flow, and generating order confirmation PDFs on device. Optional profile and settings are stored locally; the app is designed to avoid unnecessary permissions.
 
-## Get started
+**Repository:** [MAHINS-ORGANISATION/CPD-DIRECT-LIMITED](https://github.com/MAHINS-ORGANISATION/CPD-DIRECT-LIMITED)
 
-1. Install dependencies
+| Item | Value |
+|------|--------|
+| Android application ID | `com.cpddirectlimited.cpddirect` |
+| iOS bundle ID | `com.cpddirectlimited.cpddirect` |
+| Package manager | npm |
+| Runtime | Expo SDK 54 |
 
-   ```bash
-   npm install
-   ```
+## Requirements
 
-2. Start the app
+- Node.js 20+ (LTS recommended)
+- npm
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Setup
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Scripts
 
-## Learn more
+| Command | Description |
+|---------|-------------|
+| `npm start` | Start the Expo dev server |
+| `npm run android` | Open on Android |
+| `npm run ios` | Open on iOS |
+| `npm run lint` | Run ESLint |
+| `npm run build:android` | EAS production build for Android (requires Expo account) |
 
-To learn more about developing your project with Expo, look at the following resources:
+## Configuration
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- App config: `app.config.js` (EAS project id, Android SDK 35, R8 / ProGuard via `expo-build-properties`)
+- EAS: `eas.json`
+- Babel: `babel.config.js` (path alias `@/`)
 
-## Join the community
+## Security
 
-Join our community of developers creating universal apps.
+- **Do not commit** release keystores (`.jks` / `.keystore`), API secrets, or `google-services.json` with real keys. These paths are listed in `.gitignore`.
+- Store Android signing material in **EAS credentials**, a team secrets vault, or encrypted offline backup—not in the repository.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Licence
+
+Proprietary. All rights reserved unless otherwise stated by CPD Direct Limited / MAHINS-ORGANISATION.
+
+## Contributing
+
+Internal contributors only. Open a branch from `main`, keep commits focused, and run `npm run lint` before opening a pull request.

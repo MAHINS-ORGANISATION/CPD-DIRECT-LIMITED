@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { BundledImage } from '@/components/bundled-image';
 import { router } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -19,7 +19,7 @@ export default function HomeScreen() {
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={[styles.container, { paddingBottom: scrollBottomGap }]}>
       <Animated.View entering={FadeInDown.springify()} style={styles.heroWrap}>
-        <Image source={AppImages.homeHero} style={styles.heroImage} contentFit="cover" />
+        <BundledImage source={AppImages.homeHero} style={styles.heroImage} contentFit="cover" />
         <View style={styles.heroOverlay}>
           <Text style={styles.heroTag}>CPD DIRECT LIMITED</Text>
           <Text style={styles.heroTitle}>Ultra Premium Activity Platform</Text>
@@ -112,7 +112,7 @@ export default function HomeScreen() {
               { borderColor: colors.border, opacity: pressed ? 0.92 : 1 },
             ]}
             onPress={() => router.push(`/blog/${post.id}`)}>
-            <Image source={post.image} style={styles.blogImage} contentFit="cover" />
+            <BundledImage source={post.image} style={styles.blogImage} contentFit="cover" />
             <View style={styles.blogContent}>
               <Text style={[styles.blogTitle, { color: colors.text }]}>{post.title}</Text>
               <Text style={[styles.blogExcerpt, { color: colors.muted }]} numberOfLines={2}>

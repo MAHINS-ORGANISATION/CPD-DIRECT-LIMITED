@@ -26,6 +26,9 @@ expo-env.d.ts
 .kotlin/
 *.orig.*
 *.jks
+# Never commit keystores, including zipped copies
+*jks*.zip
+*.jks.zip
 *.p8
 *.p12
 *.key
@@ -43,8 +46,17 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# local env files & secrets (never commit real keys)
+.env
+.env.local
+.env.*.local
+*.keystore
+google-services.json
+GoogleService-Info.plist
+local.properties
+
+# accidental log drops
+*.log
 
 # typescript
 *.tsbuildinfo

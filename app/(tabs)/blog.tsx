@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { BundledImage } from '@/components/bundled-image';
 import { router } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -34,7 +34,7 @@ export default function BlogScreen() {
             ]}
             onPress={() => router.push(`/blog/${post.id}`)}>
             <View style={styles.imageWrap}>
-              <Image source={post.image} style={styles.image} contentFit="cover" />
+              <BundledImage source={post.image} style={styles.image} contentFit="cover" />
               <View style={styles.imageFade} />
             </View>
             <Text style={[styles.title, { color: colors.text, fontFamily: Fonts.rounded }]}>{post.title}</Text>

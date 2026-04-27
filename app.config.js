@@ -73,15 +73,12 @@ const config = {
     reactCompiler: true,
     tsconfigPaths: true,
   },
-  ...(process.env.EAS_PROJECT_ID
-    ? {
-        extra: {
-          eas: {
-            projectId: process.env.EAS_PROJECT_ID,
-          },
-        },
-      }
-    : {}),
+  extra: {
+    eas: {
+      /** Linked EAS project — set EAS_PROJECT_ID in CI to override if needed. */
+      projectId: process.env.EAS_PROJECT_ID ?? 'c2eb89e4-18af-40f9-ab7c-f98f8de4fc0d',
+    },
+  },
 };
 
 module.exports = { expo: config };

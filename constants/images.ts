@@ -1,3 +1,8 @@
+/**
+ * All UI images for the app. Every entry is a Metro `require()` of a file under `assets/`,
+ * so assets ship in the app binary and work with no network (airplane mode / offline).
+ * Add new images here only — do not use `https://` URLs in `Image` `source` props.
+ */
 export const AppImages = {
   logo: require('@/assets/images/logo.png'),
   homeHero: require('@/assets/images/app/home-hero.jpg'),

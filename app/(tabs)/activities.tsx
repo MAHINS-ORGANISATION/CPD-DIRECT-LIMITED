@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { BundledImage } from '@/components/bundled-image';
 import { router } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -33,7 +33,7 @@ export default function ActivitiesScreen() {
             cardShadow(isDarkMode),
           ]}>
           <View style={[styles.imageWrap, { backgroundColor: `${item.accent}15` }]}>
-            <Image source={item.image} style={styles.image} contentFit="cover" />
+            <BundledImage source={item.image} style={styles.image} contentFit="cover" />
             <View style={[styles.imageAccent, { backgroundColor: item.accent }]} />
           </View>
           <Text style={[styles.company, { color: colors.text, fontFamily: Fonts.rounded }]}>{item.company}</Text>
